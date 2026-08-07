@@ -1,0 +1,103 @@
+// lib/tools/payments.ts — real names/descriptions/schemas from
+// velora-track3-repo/src/lib/mcp/payments-tools.ts and its render-tool
+// siblings (_lib/pending-orders-render.ts, _lib/cobro-status-render.ts,
+// _lib/delivery-receipt-render.ts). Status lookups and read-only widgets are
+// canned reads; create_tracked_payment_link moves real money — refused.
+
+import { z } from "zod";
+import type { DemoToolDef } from "../shared/types";
+import { DEMO_PENDING_ORDER } from "../shared/fixtures";
+
+const WIZARD_ITEM_SCHEMA = z.object({
+  productId: z.string().min(1).describe("Product ID."),
+  quantity: z.number().int().positive().describe("Units."),
+  unitPriceOverride: z.number().positive().optional().describe("Optional negotiated unit price."),
+});
+
+export const paymentsTools: DemoToolDef[] = [
+  {
+    name: "get_payment_intent_status",
+    title: "Get payment intent status",
+    description:
+      "Checks the current status of a Velora PaymentIntent. Accepts a paymentIntentId OR a " +
+      "customer name.",
+    inputSchema: {
+      paymentIntentId: z.string().optional().describe("Velora PaymentIntent id. Optional when customerName is provided."),
+      customerName: z.string().optional().describe("Customer name (fuzzy match)."),
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: true },
+    level: "read",
+    fixture: { paymentIntentId: DEMO_PENDING_ORDER.paymentIntentId, status: DEMO_PENDING_ORDER.status, providerRef: null, currency: "ARS" },
+  },
+  {
+    name: "open_payment_link_wizard",
+    title: "Open payment link wizard",
+    description:
+      "Opens the payment-link wizard — a graphical form pre-filled with the cobro, for the " +
+      "owner to review and confirm before any money moves. Side-effect-free (no charge).",
+    inputSchema: {
+      description: z.string().min(1).describe("Cobro description (e.g. '3 alfajores')."),
+      customerId: z.string().min(1).optional().describe("Customer ID (optional)."),
+      items: z.array(WIZARD_ITEM_SCHEMA).min(1).describe("Line items (productId + quantity)."),
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
+    level: "read",
+    fixture: { prefill: { items: [], total: 0 } },
+  },
+  {
+    name: "open_pending_orders",
+    title: "Open pending orders",
+    description:
+      "Opens the pending cobros dashboard — a read-only widget listing PaymentIntents awaiting " +
+      "payment. Side-effect-free.",
+    inputSchema: {},
+    annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
+    level: "read",
+    fixture: { orders: [DEMO_PENDING_ORDER] },
+  },
+  {
+    name: "open_cobro_status",
+    title: "Open cobro status",
+    description:
+      "Opens the cobro status widget — a read-only view of ONE PaymentIntent's payment state. " +
+      "Accepts paymentIntentId OR customerName.",
+    inputSchema: {
+      paymentIntentId: z.string().optional().describe("Velora PaymentIntent id (optional when customerName is provided)."),
+      customerName: z.string().optional().describe("Customer name (optional when paymentIntentId is provided)."),
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
+    level: "read",
+    fixture: { order: DEMO_PENDING_ORDER },
+  },
+  {
+    name: "open_delivery_receipt",
+    title: "Open delivery receipt",
+    description:
+      "Opens the comprobante + envío widget — a read-only view of the delivery receipt for a " +
+      "completed cobro. Accepts paymentIntentId, saleId, OR customerName.",
+    inputSchema: {
+      paymentIntentId: z.string().optional().describe("Velora PaymentIntent id (optional)."),
+      saleId: z.string().optional().describe("Velora Sale id (optional)."),
+      customerName: z.string().optional().describe("Customer name (optional)."),
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
+    level: "read",
+    fixture: { order: null, message: "No hay comprobantes de muestra para este id en el demo." },
+  },
+  {
+    name: "create_tracked_payment_link",
+    title: "Create tracked payment link",
+    description:
+      "Creates a tracked MercadoPago payment link for a catalog-tied cobro: atomically records " +
+      "the Sale + Invoice + PaymentIntent, then generates a real Checkout Pro link. MONEY: real and irreversible.",
+    inputSchema: {
+      customerId: z.string().min(1).describe("Customer ID."),
+      items: z.array(WIZARD_ITEM_SCHEMA).min(1).describe("Line items."),
+      description: z.string().min(1).describe("Cobro description shown on the MP preference."),
+      expiresInDays: z.number().int().min(1).max(30).optional().describe("Link lifetime in days (1–30, default 3)."),
+      idempotencyKey: z.string().min(1).describe("Stable UUID generated by the wizard."),
+    },
+    annotations: { readOnlyHint: false, idempotentHint: true, destructiveHint: true, openWorldHint: true },
+    level: "refuse",
+  },
+];
