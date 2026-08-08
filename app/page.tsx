@@ -32,6 +32,41 @@ export default function HomePage() {
         real money, send a real WhatsApp message, or write a real database row return{" "}
         <code>isError: true</code> with an honest explanation instead of a fabricated result.
       </p>
+      <h2 style={{ fontFamily: "'Fraunces', serif", color: "#1B3A6B" }}>Try it</h2>
+      <p>
+        This is a real request/response pair against the live endpoint above — copy it into a
+        terminal to run it yourself:
+      </p>
+      <pre
+        style={{
+          background: "#1B3A6B",
+          color: "#FAF6EE",
+          padding: 16,
+          borderRadius: 8,
+          overflowX: "auto",
+          fontSize: 13,
+        }}
+      >
+        <code>{`curl -s https://tools.somosvelora.com/api/mcp \\
+  -H "Content-Type: application/json" \\
+  -H "Accept: application/json, text/event-stream" \\
+  -H "MCP-Protocol-Version: 2025-06-18" \\
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"validate_cuit","arguments":{"cuit":"20-12345678-6"}}}'`}</code>
+      </pre>
+      <p>Response:</p>
+      <pre
+        style={{
+          background: "#F0EAD8",
+          color: "#1B3A6B",
+          padding: 16,
+          borderRadius: 8,
+          overflowX: "auto",
+          fontSize: 13,
+        }}
+      >
+        <code>{`event: message
+data: {"result":{"content":[{"type":"text","text":"{\\"valid\\":true,\\"normalized\\":\\"20123456786\\",\\"formatted\\":\\"20-12345678-6\\",\\"prefix\\":\\"20\\",\\"body\\":\\"12345678\\",\\"checkDigit\\":\\"6\\",\\"personType\\":\\"fisica_masculina\\",\\"personTypeDescription\\":\\"Persona física (masculino).\\"}"}],"isError":false},"jsonrpc":"2.0","id":1}`}</code>
+      </pre>
       <p>
         Source: <a href="https://github.com/crossi-dev/velora-mcp-demo">github.com/crossi-dev/velora-mcp-demo</a>
       </p>
