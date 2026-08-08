@@ -26,4 +26,21 @@ const handler = createMcpHandler(
   },
 );
 
-export { handler as GET, handler as POST };
+// Minimal CORS preflight support for browser-based MCP clients calling this
+// endpoint directly from a foreign origin. Server-to-server clients (Claude
+// Desktop, Claude Code) don't send a preflight, so this only unblocks the
+// browser case.
+function OPTIONS() {
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers":
+        "Content-Type, Accept, MCP-Protocol-Version, mcp-session-id",
+      "Access-Control-Max-Age": "86400",
+    },
+  });
+}
+
+export { handler as GET, handler as POST, OPTIONS };
