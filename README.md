@@ -10,9 +10,8 @@ instead of a dead link.
 
 ## Endpoints
 
-- `/api/mcp` — full tool surface (~49 tools, mirrored from the real production tool set).
-- `/api/mcp/public` — read-only subset with zero side effects (matches the URL already printed
-  in the `latam-tools` repo).
+- `/api/mcp` — demo tool surface (50 tools, copied from the production tool set; production registers 62).
+- `/api/mcp/public` — read-only subset with zero side effects (22 tools).
 
 ## Three honesty levels (see `lib/shared/types.ts` and `lib/shared/register.ts`)
 
@@ -32,14 +31,14 @@ instead of a dead link.
 
 ## Where the tool names/schemas came from
 
-Every tool name, description, and Zod input shape here is copied/trimmed from the
-currently-registered tools in the private `velora-track3-repo` production codebase
-(`src/lib/mcp/*.ts`), verified file-by-file — not invented. One known gap, found while
-building this: the developer-facing `/developers` catalog page in that repo lists ~60 tool
-names (CUIT/CUIL/CBU validators, `format_ars`, `split_iva`, `to_afip_date`, `build_afip_qr`,
-`describe_invoice_type`, `consultar_comprobante`, `consultar_padron`) that are **not** actually
-registered as MCP tools anywhere in the codebase — they exist only on the marketing page. This
-demo mirrors the ~49 tools that are actually real and registered, not the marketing count.
+Every tool name, description, and Zod input shape here is copied/trimmed from the tools
+registered in Velora's production codebase (`src/lib/mcp/*.ts`), not invented. Counts, measured
+on 2026-12-18: this demo serves **50** tools at `/api/mcp` and **22** at `/api/mcp/public`;
+the production server registers **62** tools (61 live, 1 behind a configuration flag),
+including the pure helpers `validate_cuit`, `validate_cuil`, `validate_cbu`, `split_iva` and
+`to_afip_date`. The 9 pure no-auth tools are served by production itself at
+`https://somosvelora.com/api/mcp/public`. The demo is a subset of the production tool set,
+not the whole of it.
 
 ## Stack
 
