@@ -16,7 +16,7 @@ const handler = createMcpHandler(
     serverInfo: { name: "velora-mcp-demo", version: "1.0.0" },
     instructions:
       "DEMO MODE — this is a free, public, always-on demo of the Velora MCP toolkit, not the " +
-      "production app, which runs at https://somosvelora.com. Pure tools (validate_cuit) run real logic. " +
+      "production server, which runs at https://somosvelora.com/api/mcp and requires authentication. Pure tools (validate_cuit) run real logic. " +
       "Read tools return a fixed, fictional dataset ('Almacén Demo SRL'), always labeled " +
       "[DEMO] with _demo: true in structuredContent — never confuse this for real business data. " +
       "Tools with a real side effect in production (fiscal emission, payments, WhatsApp sends, " +
