@@ -3,8 +3,8 @@
 Free, always-on **public demo** of the [Velora](https://www.somosvelora.com) agentic-commerce
 MCP toolkit — hosted on Vercel's free Hobby plan, $0/month, no card, no billing cycle.
 
-Serves `tools.somosvelora.com` — the production Cloud Run backend that used to live there is
-**paused on purpose** (cost), so this demo replaces the old 404 with something real: a live
+Serves `tools.somosvelora.com` as a public demo with sample data only. The production app
+runs at https://somosvelora.com; this demo is a live
 MCP server, Streamable HTTP transport, real tool schemas, and an explicit honesty design
 instead of a dead link.
 

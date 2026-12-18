@@ -2,7 +2,7 @@
   "name": "velora-mcp-demo",
   "version": "1.0.0",
   "private": true,
-  "description": "Public demo MCP server for Velora — free, always-on, Vercel Hobby. Sample data only; production backend is paused.",
+  "description": "Public demo MCP server for Velora — free, always-on, Vercel Hobby. Sample data only; the production app runs at somosvelora.com.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
