@@ -21,7 +21,7 @@ instead of a dead link.
 2. **Read** — tools that only look something up (catalog, customers, caja balance, sales
    metrics, shipping quotes, connection status, the `open_*` MCP Apps widgets, …) return a
    fixed, fictional dataset (**"Almacén Demo SRL"**). Every response carries a
-   `[DEMO] Datos de muestra — el backend de producción está pausado.` banner and
+   `[DEMO] Datos de muestra — demo pública; la app de producción corre en somosvelora.com.` banner and
    `_demo: true` in its JSON body — never mistakable for a real business.
 3. **Refuse** — tools with a real side effect in production (`emit_invoice`, `emit_nota`,
    `register_sale`, `create_tracked_payment_link`, `send_whatsapp_text`,

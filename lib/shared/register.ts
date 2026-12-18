@@ -12,7 +12,7 @@ import { z } from "zod";
 import type { DemoToolDef } from "./types";
 
 const DEMO_BANNER =
-  "[DEMO] Datos de muestra — el backend de producción de Velora está pausado.";
+  "[DEMO] Datos de muestra — demo pública; la app de producción corre en somosvelora.com.";
 
 function textResult(payload: unknown, isError = false) {
   return {
@@ -28,7 +28,7 @@ function refusalMessage(toolName: string): string {
     "En este endpoint de demo NO se simula: un CAE, un ID de pago, un envío o un mensaje " +
     "inventados serían un registro falso. El schema y el contrato de esta tool son los mismos " +
     "que los de producción — solo la ejecución está deshabilitada acá. " +
-    "Backend real: pausado a propósito por costo (ver tools.somosvelora.com)."
+    "La app de producción corre en https://somosvelora.com."
   );
 }
 
