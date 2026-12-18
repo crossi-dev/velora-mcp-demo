@@ -3,8 +3,8 @@
 Free, always-on **public demo** of the [Velora](https://www.somosvelora.com) agentic-commerce
 MCP toolkit — hosted on Vercel's free Hobby plan, $0/month, no card, no billing cycle.
 
-Serves `tools.somosvelora.com` — the production Cloud Run backend that used to live there is
-**paused on purpose** (cost), so this demo replaces the old 404 with something real: a live
+Serves `tools.somosvelora.com` as a public demo with sample data only. The production app
+runs at https://somosvelora.com; this demo is a live
 MCP server, Streamable HTTP transport, real tool schemas, and an explicit honesty design
 instead of a dead link.
 
@@ -21,7 +21,7 @@ instead of a dead link.
 2. **Read** — tools that only look something up (catalog, customers, caja balance, sales
    metrics, shipping quotes, connection status, the `open_*` MCP Apps widgets, …) return a
    fixed, fictional dataset (**"Almacén Demo SRL"**). Every response carries a
-   `[DEMO] Datos de muestra — el backend de producción está pausado.` banner and
+   `[DEMO] Datos de muestra — demo pública; la app de producción corre en somosvelora.com.` banner and
    `_demo: true` in its JSON body — never mistakable for a real business.
 3. **Refuse** — tools with a real side effect in production (`emit_invoice`, `emit_nota`,
    `register_sale`, `create_tracked_payment_link`, `send_whatsapp_text`,

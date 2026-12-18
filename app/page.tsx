@@ -10,8 +10,8 @@ export default function HomePage() {
       </h1>
       <p>
         This is a free, always-on demo of Velora&apos;s agentic-commerce MCP toolkit, hosted on
-        Vercel Hobby. It is <strong>not</strong> the production server — that backend is paused
-        on purpose (Google Cloud Run cost). Nothing here touches real business data.
+        Vercel Hobby. It is a public demo with sample data, <strong>not</strong> the production
+        server — the production app runs at <a href="https://somosvelora.com">somosvelora.com</a>. Nothing here touches real business data.
       </p>
       <h2 style={{ fontFamily: "'Fraunces', serif", color: "#1B3A6B" }}>Endpoints</h2>
       <ul>

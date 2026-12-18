@@ -33,8 +33,8 @@ export function GET(): NextResponse {
   const body = `# Velora MCP — public demo
 
 > Free, always-on public demo of Velora's agentic-commerce MCP toolkit, hosted on Vercel
-> Hobby. This is **not** the production server — that backend is paused on purpose (Google
-> Cloud Run cost). Nothing here touches real business data. Streamable HTTP transport, no
+> Hobby. This is a public demo with sample data, **not** the production server — the production
+> app runs at https://somosvelora.com. Nothing here touches real business data. Streamable HTTP transport, no
 > auth required.
 
 ## Endpoints
