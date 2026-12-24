@@ -1,61 +1,82 @@
 # velora-mcp-demo
 
-Free, always-on **public demo** of the [Velora](https://www.somosvelora.com) agentic-commerce
-MCP toolkit — hosted on Vercel's free Hobby plan, $0/month, no card, no billing cycle.
+A public MCP server with sample data that lets you try the tools of [Velora](https://somosvelora.com), an end-to-end commerce product for small shops in Argentina: catalog, sales, payments, invoicing, shipping and WhatsApp. No sign-up and no API key.
 
-Serves `tools.somosvelora.com` as a public demo with sample data only. The production app
-runs at https://somosvelora.com; this demo is a live
-MCP server, Streamable HTTP transport, real tool schemas, and an explicit honesty design
-instead of a dead link.
+It runs at [tools.somosvelora.com](https://tools.somosvelora.com). Velora itself is in production at [somosvelora.com](https://somosvelora.com); this server never touches its data.
 
 ## Endpoints
 
-- `/api/mcp` — demo tool surface (50 tools, copied from the production tool set; production registers 62).
-- `/api/mcp/public` — read-only subset with zero side effects (22 tools).
+| Path | Tools | What it has |
+|---|---|---|
+| `/api/mcp` | 50 | All the demo tools |
+| `/api/mcp/public` | 22 | Only the tools that read or calculate |
 
-## Three honesty levels (see `lib/shared/types.ts` and `lib/shared/register.ts`)
+Both use Streamable HTTP and need no authentication.
 
-1. **Pure** — `validate_cuit` runs the real Argentine AFIP/ARCA check-digit algorithm for real,
-   against whatever CUIT/CUIL you send it. No fixture involved.
-2. **Read** — tools that only look something up (catalog, customers, caja balance, sales
-   metrics, shipping quotes, connection status, the `open_*` MCP Apps widgets, …) return a
-   fixed, fictional dataset (**"Almacén Demo SRL"**). Every response carries a
-   `[DEMO] Datos de muestra — demo pública; la app de producción corre en somosvelora.com.`
-   banner (English: "[DEMO] Sample data — public demo; the production app runs at somosvelora.com.") and
-   `_demo: true` in its JSON body — never mistakable for a real business.
-3. **Refuse** — tools with a real side effect in production (`emit_invoice`, `emit_nota`,
-   `register_sale`, `create_tracked_payment_link`, `send_whatsapp_text`,
-   `caja_ciclo_caja`, `connect_mercadopago`, …) return `isError: true` with an honest
-   explanation. **No fabricated CAE, payment id, tracking number, or credential — ever.** The
-   tool's name, description, and input schema are still the real production ones; only the
-   execution is disabled.
+## Connect
 
-## Where the tool names/schemas came from
+**Claude Code** ([docs](https://code.claude.com/docs/en/mcp))
 
-Every tool name, description, and Zod input shape here is copied/trimmed from the tools
-registered in Velora's production codebase (`src/lib/mcp/*.ts`), not invented. Counts, measured
-on 2026-12-18: this demo serves **50** tools at `/api/mcp` and **22** at `/api/mcp/public`;
-the production server registers **62** tools (61 live, 1 behind a configuration flag),
-including the pure helpers `validate_cuit`, `validate_cuil`, `validate_cbu`, `split_iva` and
-`to_afip_date`. The 9 pure no-auth tools are served by production itself at
-`https://somosvelora.com/api/mcp/public`. The demo is a subset of the production tool set,
-not the whole of it.
+```bash
+claude mcp add --transport http velora-demo https://tools.somosvelora.com/api/mcp
+```
 
-## Stack
+**Claude on the web or desktop** ([docs](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)): open Customize > Connectors, add a custom connector, paste `https://tools.somosvelora.com/api/mcp` and choose "No sign-in" if it asks. On Team and Enterprise plans an owner adds it.
 
-Next.js (App Router) + [`mcp-handler`](https://github.com/vercel/mcp-handler) 2.x +
-`@modelcontextprotocol/server` 2.x + Zod 4. Deployed on Vercel Hobby.
+**ChatGPT on the web** ([docs](https://developers.openai.com/api/docs/guides/developer-mode)): open Plugins, select the plus button and "Add custom MCP server". Paste the same URL, choose "No authentication" and create it as a plugin. Install it, then type `@` in a chat to select it. In a managed workspace this depends on your permissions.
 
-## Local dev
+**Gemini**, from a terminal:
+
+```bash
+# Antigravity CLI
+agy mcp add --type http velora-demo https://tools.somosvelora.com/api/mcp
+
+# Gemini CLI
+gemini mcp add --transport http velora-demo https://tools.somosvelora.com/api/mcp
+```
+
+Docs: [Antigravity](https://antigravity.google/docs/ide-mcp), [Gemini CLI](https://geminicli.com/docs/tools/mcp-server.md). Since June 2026 Gemini CLI [needs a paid API key or an enterprise licence](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/). The Gemini web app also accepts [custom MCP servers](https://support.google.com/gemini/answer/17209137), for now only in the US and in English.
+
+**Without a client**
+
+```bash
+curl -s https://tools.somosvelora.com/api/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "MCP-Protocol-Version: 2025-06-18" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"validate_cuit","arguments":{"cuit":"20-12345678-6"}}}'
+```
+
+Then ask for something like "is CUIT 20-12345678-6 valid?", "list the products in the catalog" or "issue an invoice". The last one is refused on purpose.
+
+## How the tools behave
+
+- **Pure** (1 tool): `validate_cuit` runs the check-digit calculation for Argentine tax IDs on the number you send. It checks the arithmetic, not whether the ID was ever issued.
+- **Read** (21 tools): return a fixed, fictional shop called "Almacén Demo SRL". The answer is the same whatever you ask for, and it always carries `_demo: true` and a `[DEMO]` banner. The `open_*` tools return data only; this demo does not include their visual widgets.
+- **Refuse** (28 tools): anything that would issue an invoice, move money, send a message or write a record returns `isError: true` with an explanation. It never makes up an invoice authorization code, a payment ID or a tracking number.
+
+## Relation to the production server
+
+Tool names, titles, annotations and parameter names come from Velora's MCP server as published in [velora-track3](https://github.com/crossi-dev/velora-track3/tree/main/src/lib/mcp). Descriptions are shortened. The production server has moved on since then: it registers 62 tools, and the full set requires authentication. [velora-mcp](https://github.com/crossi-dev/velora-mcp) documents it.
+
+## Code
+
+Next.js App Router, [`mcp-handler`](https://github.com/vercel/mcp-handler), `@modelcontextprotocol/server` and Zod, hosted on Vercel. Built with Claude Code.
+
+- `app/api/mcp/`: the two endpoints
+- `lib/tools/`: tool definitions, one file per area
+- `lib/shared/register.ts`: applies the three behaviours above
+- `lib/shared/validate-cuit.ts`: the check-digit calculation
 
 ```bash
 npm install
-npm run dev
-# http://localhost:3000/api/mcp
+npm run dev     # http://localhost:3000/api/mcp
+npm test        # Node 22.15 or newer
+npm run typecheck
 ```
 
-## Status
+The tests cover the tax ID calculation, the tool counts above, and that every tool that should refuse does.
 
-Demo endpoint — sample data only. The real Velora product lives at
-[somosvelora.com](https://www.somosvelora.com); this repo is a portfolio/demo piece, not the
-production system.
+## Licence
+
+No licence has been chosen yet. The code is public to read.
