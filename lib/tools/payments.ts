@@ -1,5 +1,5 @@
 // lib/tools/payments.ts — real names/descriptions/schemas from
-// velora-track3-repo/src/lib/mcp/payments-tools.ts and its render-tool
+// velora-track3/src/lib/mcp/payments-tools.ts and its render-tool
 // siblings (_lib/pending-orders-render.ts, _lib/cobro-status-render.ts,
 // _lib/delivery-receipt-render.ts). Status lookups and read-only widgets are
 // canned reads; create_tracked_payment_link moves real money — refused.

@@ -1,7 +1,6 @@
 // app/api/mcp/public/route.ts — the "safe" Velora MCP demo endpoint: only
 // tools with NO side effect in production (pure + read levels), matching
-// the URL already printed in the latam-tools repo/README
-// (tools.somosvelora.com/api/mcp/public). Same mcp-handler 2.x API as
+// the published URL tools.somosvelora.com/api/mcp/public. Same mcp-handler 2.x API as
 // ../route.ts — see that file's header comment for the version note.
 
 import { createMcpHandler } from "mcp-handler";

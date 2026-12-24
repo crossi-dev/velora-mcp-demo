@@ -1,5 +1,5 @@
 // lib/tools/messaging.ts — real names/descriptions/schemas from
-// velora-track3-repo/src/lib/mcp/messaging-tools.ts. Both send a real
+// velora-track3/src/lib/mcp/messaging-tools.ts. Both send a real
 // WhatsApp message in production — refused here.
 
 import { z } from "zod";

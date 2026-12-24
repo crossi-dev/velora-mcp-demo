@@ -2,12 +2,6 @@
 // tool. Nothing here is a real Velora customer, product, or business — the
 // name "Almacén Demo SRL" and every id/amount below is made up for this demo.
 
-export const DEMO_BUSINESS = {
-  id: "demo-business-001",
-  name: "Almacén Demo SRL",
-  cuit: "30-71606999-4",
-};
-
 export const DEMO_PRODUCTS = [
   { id: "demo-prod-001", name: "Alfajor de maicena (docena)", price: 4500, costPrice: 2800, sku: "ALF-DOC", stock: 42, weightGrams: 480 },
   { id: "demo-prod-002", name: "Yerba mate 1kg", price: 3200, costPrice: 2100, sku: "YER-1K", stock: 18, weightGrams: 1000 },

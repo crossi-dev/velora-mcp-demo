@@ -1,5 +1,5 @@
 // lib/tools/sales.ts — real names/descriptions/schemas from
-// velora-track3-repo/src/lib/mcp/sales-tools.ts. All three are money-path
+// velora-track3/src/lib/mcp/sales-tools.ts. All three are money-path
 // writes in production — refused here.
 
 import { z } from "zod";

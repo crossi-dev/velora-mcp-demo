@@ -1,5 +1,5 @@
 // lib/tools/caja.ts — real names/descriptions/schemas from
-// velora-track3-repo/src/lib/mcp/caja-tools.ts. caja_consultar_saldo is
+// velora-track3/src/lib/mcp/caja-tools.ts. caja_consultar_saldo is
 // read-only; caja_ciclo_caja and caja_registrar_movimiento are real money
 // mutations in production — refused here.
 

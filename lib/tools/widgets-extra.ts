@@ -1,6 +1,6 @@
 // lib/tools/widgets-extra.ts — the remaining read-only "open_*" MCP Apps
 // widget render tools, real names/descriptions/(trimmed) schemas from
-// velora-track3-repo/src/lib/mcp/_lib/{sale-confirm,caja-status,onboarding,
+// velora-track3/src/lib/mcp/_lib/{sale-confirm,caja-status,onboarding,
 // business-overview,shipment-prep}-render.ts. All side-effect-free in
 // production (no mutation) — served as canned reads here.
 
@@ -22,6 +22,7 @@ export const widgetsExtraTools: DemoToolDef[] = [
         .max(500)
         .describe("Line items for the sale."),
       customerId: z.string().optional().describe("Optional customer ID (omit for anonymous sales)."),
+      customerName: z.string().optional().describe("Optional customer name."),
     },
     annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
     level: "read",

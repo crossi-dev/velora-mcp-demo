@@ -39,7 +39,7 @@ export function GET(): NextResponse {
 
 ## Endpoints
 
-- \`/api/mcp\` — full tool surface (${total} tools, mirrored from the real production tool set).
+- \`/api/mcp\` — full tool surface (${total} tools; names and parameters come from Velora's MCP server).
 - \`/api/mcp/public\` — read-only subset with zero side effects (${publicCount} tools).
 
 ## How each tool behaves
@@ -50,8 +50,8 @@ export function GET(): NextResponse {
   ("Almacén Demo SRL"). Every response carries \`_demo: true\` and a \`[DEMO]\` banner.
 - **Refuse** — the ${refuseCount} tools that would emit a real invoice, move real money, send a
   real WhatsApp message, or write a real database row return \`isError: true\` with an honest
-  explanation instead of a fabricated result. Tool name, description, and input schema are
-  still the real production ones — only the execution is disabled here.
+  explanation instead of a fabricated result. Tool names and parameters come from Velora's MCP
+  server, descriptions are shortened, and execution is disabled here.
 
 ## Documentation
 

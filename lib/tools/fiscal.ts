@@ -1,5 +1,5 @@
 // lib/tools/fiscal.ts — real names/descriptions/schemas from
-// velora-track3-repo/src/lib/mcp/fiscal-tools.ts.
+// velora-track3/src/lib/mcp/fiscal-tools.ts.
 // get_fiscal_readiness is a read (canned "ready" status); emit_invoice and
 // emit_nota are real ARCA/AFIP emissions in production — refused here.
 

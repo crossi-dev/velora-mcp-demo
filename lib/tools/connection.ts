@@ -1,5 +1,5 @@
 // lib/tools/connection.ts — real name/description/schema from
-// velora-track3-repo/src/lib/mcp/connection-tools.ts. Read-only in
+// velora-track3/src/lib/mcp/connection-tools.ts. Read-only in
 // production — served as a canned read here.
 
 import type { DemoToolDef } from "../shared/types";

@@ -1,5 +1,5 @@
 // lib/tools/logistica.ts — real names/descriptions/schemas from
-// velora-track3-repo/src/lib/mcp/logistica-tools.ts and
+// velora-track3/src/lib/mcp/logistica-tools.ts and
 // _lib/logistica-helpers.ts (get_package_profile). quote_shipping,
 // track_shipment, and get_package_profile are reads; create_shipment
 // creates a real courier label in production — refused here.

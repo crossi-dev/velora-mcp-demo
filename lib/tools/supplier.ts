@@ -1,5 +1,5 @@
 // lib/tools/supplier.ts — real names/descriptions/schemas from
-// velora-track3-repo/src/lib/mcp/supplier-tools.ts. list_suppliers is
+// velora-track3/src/lib/mcp/supplier-tools.ts. list_suppliers is
 // read-only; the other four write real supplier/procurement records —
 // refused here.
 

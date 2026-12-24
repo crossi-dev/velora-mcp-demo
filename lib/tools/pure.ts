@@ -1,5 +1,5 @@
 // lib/tools/pure.ts — the one Nivel-1 tool: runs for real.
-// Real name/description/schema from velora-track3-repo/src/lib/mcp/server.ts
+// Real name/description/schema from velora-track3/src/lib/mcp/server.ts
 // (validate_cuit registration, ~L131-161).
 
 import { z } from "zod";

@@ -1,5 +1,5 @@
 // lib/tools/onboarding.ts — real names/descriptions/schemas from
-// velora-track3-repo/src/lib/mcp/onboarding-tools.ts. Every tool here
+// velora-track3/src/lib/mcp/onboarding-tools.ts. Every tool here
 // writes a real credential or bulk-creates real product rows in
 // production — refused here (Nivel 3), even though the OAuth-redirect path
 // never carries a secret through chat: the demo still must not touch a real

@@ -1,5 +1,5 @@
 // lib/tools/customer.ts — real names/descriptions/schemas from
-// velora-track3-repo/src/lib/mcp/customer-tools.ts. find_customer is
+// velora-track3/src/lib/mcp/customer-tools.ts. find_customer is
 // read-only; upsert_customer and delete_customer write real records —
 // refused here.
 

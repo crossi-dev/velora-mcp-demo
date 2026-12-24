@@ -1,6 +1,5 @@
 // lib/demo-tools.ts — aggregates every tool pack and registers them on the
-// mcp-handler server instance. See 63-Endpoint-MCP-Demo.md (cerebro vault,
-// project note, 2026-08-05) for the full design rationale.
+// mcp-handler server instance.
 
 import { registerDemoTools } from "./shared/register";
 import { pureTools } from "./tools/pure";
@@ -20,7 +19,7 @@ import { onboardingTools } from "./tools/onboarding";
 import { widgetsExtraTools } from "./tools/widgets-extra";
 import type { DemoToolDef } from "./shared/types";
 
-/** All ~49 tools mirrored from the real, currently-registered production MCP server. */
+/** All 50 demo tools. Names and parameters mirror github.com/crossi-dev/velora-track3. */
 export const ALL_DEMO_TOOLS: DemoToolDef[] = [
   ...pureTools,
   ...fiscalTools,

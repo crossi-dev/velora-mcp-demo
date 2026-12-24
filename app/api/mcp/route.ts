@@ -18,11 +18,11 @@ const handler = createMcpHandler(
       "DEMO MODE — this is a free, public, always-on demo of the Velora MCP toolkit, not the " +
       "production server, which runs at https://somosvelora.com/api/mcp and requires authentication. Pure tools (validate_cuit) run real logic. " +
       "Read tools return a fixed, fictional dataset ('Almacén Demo SRL'), always labeled " +
-      "[DEMO] with _demo: true in structuredContent — never confuse this for real business data. " +
+      "[DEMO] with _demo: true in the JSON text body — never confuse this for real business data. " +
       "Tools with a real side effect in production (fiscal emission, payments, WhatsApp sends, " +
       "database writes) refuse to execute here and return isError: true with an honest " +
-      "explanation instead of a fabricated result — the schema and contract shown are the real " +
-      "production ones. See https://github.com/crossi-dev/velora-mcp-demo for source.",
+      "explanation instead of a fabricated result. Tool names and parameters come from Velora's MCP " +
+      "server; descriptions are shortened. See https://github.com/crossi-dev/velora-mcp-demo for source.",
   },
 );
 

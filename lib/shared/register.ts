@@ -1,6 +1,6 @@
 // lib/shared/register.ts — turns a DemoToolDef[] into real registerTool()
-// calls on the mcp-handler server instance, per the honesty contract in
-// 63-Endpoint-MCP-Demo.md section 3.
+// calls on the mcp-handler server instance, per the three
+// honesty levels described in ./types.ts.
 //
 // mcp-handler 2.x / @modelcontextprotocol/server 2.x API (VERIFIED against
 // https://github.com/vercel/mcp-handler README.md + docs/ADVANCED.md,
@@ -26,8 +26,8 @@ function refusalMessage(toolName: string): string {
     `Esta herramienta ("${toolName}") ejecuta una acción real (fiscal, de pago, de mensajería, ` +
     "o una escritura irreversible) en el servidor de producción de Velora. " +
     "En este endpoint de demo NO se simula: un CAE, un ID de pago, un envío o un mensaje " +
-    "inventados serían un registro falso. El schema y el contrato de esta tool son los mismos " +
-    "que los de producción — solo la ejecución está deshabilitada acá. " +
+    "inventados serían un registro falso. El nombre y los parámetros de esta tool salen del " +
+    "servidor MCP de Velora; la ejecución está deshabilitada acá. " +
     "La app de producción corre en https://somosvelora.com."
   );
 }

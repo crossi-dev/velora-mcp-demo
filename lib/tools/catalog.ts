@@ -1,5 +1,5 @@
 // lib/tools/catalog.ts — real names/descriptions/schemas from
-// velora-track3-repo/src/lib/mcp/catalog-tools.ts. All six are catalog/stock
+// velora-track3/src/lib/mcp/catalog-tools.ts. All six are catalog/stock
 // WRITE tools in production — refused here (Nivel 3).
 
 import { z } from "zod";

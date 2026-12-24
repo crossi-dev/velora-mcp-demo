@@ -1,5 +1,5 @@
 // lib/tools/ventas.ts — real names/descriptions/schemas from
-// velora-track3-repo/src/lib/mcp/ventas-tools.ts. Both read-only in
+// velora-track3/src/lib/mcp/ventas-tools.ts. Both read-only in
 // production (catalog browsing) — served as canned reads here.
 
 import { z } from "zod";

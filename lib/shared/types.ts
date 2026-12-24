@@ -1,21 +1,20 @@
 // lib/shared/types.ts — shared type for every demo tool definition.
 //
-// Three honesty levels (see project note 63-Endpoint-MCP-Demo.md):
+// Three honesty levels:
 //   "pure"    — deterministic logic with no I/O. Runs for real against the
 //               caller's input (e.g. validate_cuit's AFIP check-digit math).
 //   "read"    — read-only tools against a fixed, fictional dataset
 //               ("Almacén Demo SRL"). Every response is labeled [DEMO] and
-//               carries _demo: true in its structured content.
+//               carries _demo: true in its JSON text body.
 //   "refuse"  — tools with a real side effect in production (fiscal, money,
 //               messaging, writes). The demo NEVER simulates these: it
 //               returns isError: true with an honest explanation instead of
 //               a fabricated CAE, payment id, or tracking number.
 //
-// Every name, title, description skeleton, and inputSchema shape below is
-// copied/trimmed from the real, currently-registered tools in
-// velora-track3-repo/src/lib/mcp/*.ts (verified against source, not
-// invented) — see the per-pack files in ./lib/tools for provenance notes
-// on each pack.
+// Names, titles, annotations and parameter names come from Velora's MCP
+// server as published in github.com/crossi-dev/velora-track3
+// (src/lib/mcp/**/*.ts). Descriptions are shortened versions of the ones
+// there. See the per-pack files in lib/tools for the source of each pack.
 
 import type { z } from "zod";
 

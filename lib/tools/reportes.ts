@@ -1,5 +1,5 @@
 // lib/tools/reportes.ts — real name/description/schema from
-// velora-track3-repo/src/lib/mcp/reportes-tools.ts. Read-only in
+// velora-track3/src/lib/mcp/reportes-tools.ts. Read-only in
 // production — served as a canned read here.
 
 import { z } from "zod";
