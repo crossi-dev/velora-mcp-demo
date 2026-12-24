@@ -2,18 +2,22 @@
 //
 // This is the ONLY "pure" (Nivel 1) tool in the demo: it runs the real,
 // standard AFIP/ARCA modulo-11 check-digit algorithm against whatever the
-// caller passes in. The algorithm and prefix table are public AFIP rules
-// (RG 3.795 and related), not proprietary Velora business logic — reimplemented
-// here from scratch (not copy-pasted) since this repo has no dependency on
-// the private velora-track3-repo codebase.
+// caller passes in. The rule is public, not Velora business logic.
+//
+// When 11 minus the remainder is 10 there is no single digit for it, and the
+// common convention (python-stdnum's ar.cuit does the same) is to read it as 9.
+//
+// Known limits: it checks the arithmetic, not whether the number was ever
+// issued. Prefixes 50, 51 and 55 (international) are reported as not
+// recognized.
 
 const PREFIX_TO_PERSON_TYPE: Record<string, string> = {
   "20": "fisica_masculina",
   "21": "fisica",
   "22": "fisica",
   "27": "fisica_femenina",
-  "23": "fisica_extranjera",
-  "24": "fisica_extranjera",
+  "23": "fisica",
+  "24": "fisica",
   "30": "juridica",
   "33": "juridica_alternativa",
   "34": "juridica_alternativa",
@@ -38,10 +42,8 @@ function describePersonType(type: string): string {
       return "Persona física (masculino).";
     case "fisica_femenina":
       return "Persona física (femenino).";
-    case "fisica_extranjera":
-      return "Persona física (extranjero o caso especial).";
     case "fisica":
-      return "Persona física (CUIL prefijo 21/22).";
+      return "Persona física (prefijo 21, 22, 23 o 24).";
     case "juridica":
       return "Persona jurídica.";
     case "juridica_alternativa":
